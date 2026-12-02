@@ -238,7 +238,7 @@
   <nav id="main-nav" aria-label="Main navigation">
     <div class="nav-inner">
       <a href="#" class="nav-logo" aria-label="Sharp Physical Therapy & Performance — home">
-        <img src="img/sptp-primary-teal-text.png" alt="Sharp Physical Therapy & Performance logo" class="nav-logo-img">
+        <img src="img/sptp-primary-teal-text.png" alt="Sharp Physical Therapy & Performance logo" class="nav-logo-img" width="465" height="192">
       </a>
       <ul class="nav-links" id="nav-links">
         <li><a href="#who" aria-label="Who it's for">Who It's For</a></li>
@@ -291,9 +291,19 @@
         </div>
         <div class="hero-right" aria-hidden="true">
           <div class="hero-photo-wrap">
-            <img src="img/profile-pic-professional.jpg"
-              alt="Dr. Nicole Sharp, PT, DPT — founder of Sharp Physical Therapy and Performance, standing in a gym setting"
-              class="hero-photo-img" width="800" height="1067">
+            <picture>
+              <source type="image/avif"
+                srcset="img/profile-pic-professional-480.avif 480w, img/profile-pic-professional-960.avif 960w"
+                sizes="(max-width: 920px) min(480px, calc(100vw - 48px)), 480px">
+              <source type="image/webp"
+                srcset="img/profile-pic-professional-480.webp 480w, img/profile-pic-professional-960.webp 960w"
+                sizes="(max-width: 920px) min(480px, calc(100vw - 48px)), 480px">
+              <img src="img/profile-pic-professional.jpg"
+                srcset="img/profile-pic-professional-480.jpg 480w, img/profile-pic-professional.jpg 960w"
+                sizes="(max-width: 920px) min(480px, calc(100vw - 48px)), 480px"
+                alt="Dr. Nicole Sharp, PT, DPT — founder of Sharp Physical Therapy and Performance, standing in a gym setting"
+                class="hero-photo-img" width="960" height="1278" fetchpriority="high">
+            </picture>
             <div class="hero-photo-bar"></div>
           </div>
         </div>
@@ -592,9 +602,19 @@
           </div>
           <div class="about-photo-wrap reveal">
             <div class="about-photo-card">
-              <img src="img/profile-pic-fun.jpg"
-                alt="Dr. Nicole Sharp, PT, DPT — founder of Sharp Physical Therapy and Performance"
-                class="about-photo-img" width="600" height="800">
+              <picture>
+                <source type="image/avif"
+                  srcset="img/profile-pic-fun-480.avif 480w, img/profile-pic-fun-800.avif 800w, img/profile-pic-fun-1200.avif 1200w, img/profile-pic-fun-1600.avif 1600w"
+                  sizes="(max-width: 920px) calc(100vw - 48px), 430px">
+                <source type="image/webp"
+                  srcset="img/profile-pic-fun-480.webp 480w, img/profile-pic-fun-800.webp 800w, img/profile-pic-fun-1200.webp 1200w, img/profile-pic-fun-1600.webp 1600w"
+                  sizes="(max-width: 920px) calc(100vw - 48px), 430px">
+                <img src="img/profile-pic-fun.jpg"
+                  srcset="img/profile-pic-fun-480.jpg 480w, img/profile-pic-fun-800.jpg 800w, img/profile-pic-fun-1200.jpg 1200w, img/profile-pic-fun.jpg 1600w"
+                  sizes="(max-width: 920px) calc(100vw - 48px), 430px"
+                  alt="Dr. Nicole Sharp, PT, DPT — founder of Sharp Physical Therapy and Performance"
+                  class="about-photo-img" width="1600" height="2131" loading="lazy" decoding="async">
+              </picture>
               <div class="about-photo-footer">
                 <p class="about-photo-name">Dr. Nicole Sharp</p>
                 <p class="about-photo-cred">PT, DPT &nbsp;·&nbsp; Founder & Physical Therapist</p>
@@ -748,7 +768,7 @@
   <footer role="contentinfo">
     <div class="inner footer-inner">
       <a href="#" class="footer-logo" aria-label="Sharp Physical Therapy and Performance — back to top">
-        <img src="img/sptp-primary-teal-text.png" alt="Sharp Physical Therapy & Performance" class="footer-logo-img">
+        <img src="img/sptp-primary-teal-text.png" alt="Sharp Physical Therapy & Performance" class="footer-logo-img" width="465" height="192" loading="lazy" decoding="async">
       </a>
 
       <div>
