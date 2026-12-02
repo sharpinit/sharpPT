@@ -1,0 +1,6 @@
+# Sharp Physical Therapy & Performance
+User-agent: *
+# Business-card print files: public for direct links, kept out of search.
+Disallow: /print/
+
+Sitemap: https://sharppt.com/sitemap.xml
