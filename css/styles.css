@@ -3,6 +3,38 @@
    WCAG 2.2 AA compliant — all contrast ratios verified
    ───────────────────────────────────────────── */
 
+/* ── FONTS ──
+   Self-hosted Barlow (SIL Open Font License, see /fonts/OFL.txt).
+   Latin subset, only the weights the site renders.               */
+@font-face {
+  font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('../fonts/barlow-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('../fonts/barlow-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Condensed'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('../fonts/barlow-condensed-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Condensed'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('../fonts/barlow-condensed-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Condensed'; font-style: normal; font-weight: 800; font-display: swap;
+  src: url('../fonts/barlow-condensed-800.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('../fonts/barlow-semi-condensed-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Semi Condensed'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('../fonts/barlow-semi-condensed-600.woff2') format('woff2');
+}
+
 /* ── DESIGN TOKENS ── */
 :root {
   /* Brand */
@@ -293,6 +325,7 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(46,26,71,0.4); }
 }
 .btn-teal:hover { background: #28afc5; }
 .btn-mt { margin-top: 1.25rem; }
+.hero-left > .btn-teal { align-self: flex-start; }
 
 .btn-outline-white {
   border: 2px solid var(--on-dark-secondary);
@@ -336,10 +369,6 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(46,26,71,0.4); }
   display: flex; align-items: center; gap: 0.8rem;
 }
 .section-tag::before { content: ''; width: 20px; height: 2px; background: var(--teal-dark); }
-.section-tag--center { justify-content: center; max-width: 100%; }
-
-.on-dark .section-tag,
-.on-dark .section-tag::before { color: var(--teal); background: var(--teal); }
 
 .section-h2 {
   font-family: var(--font-head); font-weight: 800;
@@ -392,7 +421,6 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(46,26,71,0.4); }
 .who-quote-box::before {
   content: '"';
   font-family: var(--font-head); font-size: var(--text-display); font-weight: 600;
-  color: rgba(50,194,217,0.12);
   position: absolute; top: 2.0rem; left: 2.4rem;
   line-height: 1; pointer-events: none;
   color: var(--teal);
@@ -715,6 +743,7 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(46,26,71,0.4); }
   padding: 1.6rem 3.2rem; border-radius: 6px;
   max-width: 600px; margin: 0 auto 3.5rem;
   font-size: var(--text-xs); color: var(--on-dark-secondary);
+  text-align: left;
 }
 .contact-preferred strong { color: var(--teal); }
 
@@ -764,13 +793,15 @@ footer { background: var(--purple-deep); }
   from { opacity: 0; transform: translateY(22px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.reveal {
-  opacity: 0; transform: translateY(28px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+/* Scroll reveal: only hide content when scripts can reveal it again */
+@media (scripting: enabled) {
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible     { opacity: 1; transform: none; }
+  .reveal-delay-1     { transition-delay: 0.1s; }
 }
-.reveal.visible       { opacity: 1; transform: none; }
-.reveal-delay-1       { transition-delay: 0.1s; }
-.reveal-delay-2       { transition-delay: 0.2s; }
 
 /* Reduced motion (WCAG 2.3.3) */
 @media (prefers-reduced-motion: reduce) {
@@ -798,6 +829,11 @@ footer { background: var(--purple-deep); }
   line-height: 1.65; max-width: 65ch;
 }
 .coaching-feats li strong { color: var(--on-dark-primary); font-weight: 600; }
+.coaching-divider { margin: 5.6rem 0 4.8rem; }
+.coaching-desc    { margin-block: 1.4rem; }
+.coaching-note    { margin-top: 2.4rem; }
+.coaching-price   { margin-top: 2.8rem; }
+.coaching-cta     { margin-top: 2rem; }
 
 /* ── RESPONSIVE ── */
 @media (max-width: 920px) {
@@ -872,10 +908,4 @@ footer { background: var(--purple-deep); }
   #hero {
     padding-top: 0;       /* remove the offset that compensated for the fixed nav */
   }
-}
-/* Screen-reader only utility (WCAG 1.3.1) */
-.sr-only {
-  position: absolute; width: 1px; height: 1px;
-  padding: 0; margin: -1px; overflow: hidden;
-  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
 }
