@@ -815,7 +815,9 @@ footer { background: var(--purple-deep); }
   html    { scroll-behavior: auto; }
 }
 
-/* ── COACHING ── */
+/* ── COACHING ──
+   Section paused December 2026; markup kept in _archive/coaching-section.html.
+   These rules are kept so the section can be restored by pasting it back. */
 .coaching-header {
   display: flex; align-items: flex-start;
   justify-content: space-between; gap: 3.2rem;
