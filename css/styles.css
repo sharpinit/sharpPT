@@ -143,10 +143,16 @@ p, li,
 .skip-link:focus { top: 0; }
 
 :focus-visible {
-  outline: 3px solid var(--teal);
+  outline: 3px solid var(--purple);   /* 14:1 on white and off-white ✓ */
   outline-offset: 3px;
   border-radius: 2px;
 }
+/* Teal ring on dark surfaces: 7:1 on purple ✓ */
+.skip-link:focus-visible,
+nav :focus-visible,
+#hero :focus-visible,
+.on-dark :focus-visible,
+footer :focus-visible { outline-color: var(--teal); }
 :focus:not(:focus-visible) { outline: none; }
 
 /* ── NAV ── */
@@ -676,17 +682,13 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(46,26,71,0.4); }
 .faq-item { border-bottom: 1px solid var(--rule); }
 .faq-item:first-child { border-top: 1px solid var(--rule); }
 .faq-q {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 2.24rem 0; gap: 1.6rem; cursor: pointer;
+  padding: 2.24rem 0;
   font-family: var(--font-semi); font-weight: 600; font-size: var(--text-xs); color: var(--purple);
-  user-select: none;
 }
 .faq-a {
   font-size: var(--text-xs); color: var(--text-mid);
-  max-height: 0; overflow: hidden;
-  transition: max-height 0.4s ease, padding 0.3s;
+  padding-bottom: 2rem;
 }
-.faq-item.open .faq-a { max-height: 220px; padding-bottom: 2rem; }
 
 /* ── CONTACT ── */
 #contact {
@@ -839,8 +841,10 @@ footer { background: var(--purple-deep); }
 @media (max-width: 920px) {
   .nav-logo-img { height: 4.8rem; width: auto; display: block; }
   .nav-inner  { padding: 1.6rem 2.4rem; }
-  .nav-links  { display: none; }
-  .nav-menu-btn { display: inline-flex; align-items: center; }
+  /* Menu button sits before the links in the source so Tab moves from it into
+     the open menu; order keeps it visually after the call-to-action. */
+  .nav-right    { order: 2; margin-left: auto; }
+  .nav-menu-btn { display: inline-flex; align-items: center; order: 3; margin-left: 1.2rem; }
 
   .nav-links {
     display: flex; flex-direction: column;
@@ -852,14 +856,17 @@ footer { background: var(--purple-deep); }
     box-shadow: 0 8px 24px rgba(46,26,71,0.35);
     max-height: 0; overflow: hidden;
     opacity: 0; pointer-events: none;
-    transition: max-height 0.35s ease, opacity 0.25s ease;
+    visibility: hidden;              /* closed links leave the tab order */
+    transition: max-height 0.35s ease, opacity 0.25s ease, visibility 0s linear 0.35s;
   }
   .nav-links.is-open {
-  max-height: calc(100vh - 72px);  /* viewport minus nav height */
-  opacity: 1;
-  pointer-events: auto;
-  overflow-y: auto;                /* allow scrolling when it overflows */
-  -webkit-overflow-scrolling: touch;
+    max-height: calc(100vh - 72px);  /* viewport minus nav height */
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+    transition-delay: 0s;
+    overflow-y: auto;                /* allow scrolling when it overflows */
+    -webkit-overflow-scrolling: touch;
   }
   .nav-links li { border-bottom: 1px solid rgba(255,255,255,0.07); }
   .nav-links li:last-child { border-bottom: none; }
