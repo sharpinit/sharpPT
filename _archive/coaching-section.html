@@ -1,0 +1,55 @@
+<!--
+  Performance Strength Coaching (paused December 2026)
+
+  This folder starts with "_", so GitHub Pages does not publish it.
+  The styles for this section are still in css/styles.css (search for "coaching").
+
+  To bring coaching back:
+  1. In index.html, paste the SECTION block below just before the closing
+     </div></div></section> of the Services section (after the HSA & FSA row).
+  2. In index.html, paste the OFFER block back into the structured data, as the
+     last item in "makesOffer". Add a comma after the closing } of "The Tune-Up"
+     offer first.
+-->
+
+<!-- SECTION -->
+        <!-- COACHING -->
+        <div class="service-divider coaching-divider reveal" aria-hidden="true"></div>
+        <div class="faq-layout">
+          <div class="reveal">
+            <div class="coaching-header">
+              <div>
+                <span class="on-dark-eyebrow">Add-On Service</span>
+                <h3 class="section-h2" id="coaching-heading">Performance Strength Coaching: Personalized Guidance for Every Body.</h3>
+              </div>
+            </div>
+            <p class="service-desc">Training shouldn't feel like a guessing game. Whether you're navigating a new fitness journey, managing a persistent ache, or looking to refine your movement for a sport or hobby, you deserve a plan built around your history and your goals.</p>
+            <p class="service-desc coaching-desc">As a Doctor of Physical Therapy, I bring a structured, evidence-based approach to strength and movement, delivered through the TurnKey Coaching app so your program is clear, manageable, and built specifically for you.</p>
+          </div>
+          <div class="service-card services-grid">
+            <div class="reveal">
+              <span class="about-photo-cred">The Experience</span>
+              <ul class="coaching-feats">
+                <li><strong>Exclusive, focused space.</strong> Reserved gym floor access on Monday, Wednesday, and Friday from 11 a.m. to 1 p.m. You get the room you need to move comfortably, without the pressure of a crowded gym.</li>
+                <li><strong>Expert oversight.</strong> A small-group setting with a DPT watching your form means every rep is safe, sustainable, and working the way it should for your body.</li>
+                <li><strong>Flexible movement.</strong> Sessions are designed around your needs, goals, and prior history.</li>
+              </ul>
+              <p class="location-tip service-desc coaching-note"><em>I cap enrollment intentionally. Every athlete gets the focused attention they came for.</em></p>
+              <div class="service-price coaching-price">$449</div>
+              <div class="service-duration">per month</div>
+              <a href="#contact" class="btn-teal coaching-cta">Ask About Coaching</a>
+            </div>
+          </div>
+        </div>
+
+<!-- OFFER (JSON-LD, inside "makesOffer") -->
+          {
+            "@type": "Offer",
+            "name": "Performance Strength Coaching",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "449",
+              "priceCurrency": "USD",
+              "unitText": "month"
+            }
+          }
